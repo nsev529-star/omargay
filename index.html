@@ -12,6 +12,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:#080808;color:white;font-family:Inter,sans-serif}
+
 nav{
  position:absolute;top:0;width:100%;padding:28px 8%;
  display:flex;justify-content:space-between;align-items:center;z-index:5
@@ -37,7 +38,7 @@ h1{font:clamp(85px,17vw,175px)/.9 Anton;margin:25px 0}
  display:inline-block;margin-top:30px;padding:17px 28px;
  background:#ed2939;color:white;text-decoration:none;
  font-size:12px;font-weight:900;letter-spacing:2px;
- transition:.3s
+ transition:.3s;border:0;cursor:pointer
 }
 .btn:hover{background:white;color:black}
 
@@ -70,12 +71,14 @@ h2{font:clamp(45px,8vw,85px) Anton;margin:20px 0 35px}
  background:#ed2939;color:white;border:0;
  cursor:pointer;font-weight:bold
 }
+
 .quote{
  text-align:center;
  background:linear-gradient(130deg,#380b10,#080808);
  padding:130px 8%
 }
 .quote p{color:#aaa;letter-spacing:4px}
+
 footer{
  padding:35px 9%;border-top:1px solid #252525;
  display:flex;justify-content:space-between;
@@ -85,29 +88,40 @@ footer{
 /* Informationsfenster */
 .modal{
  display:none;position:fixed;inset:0;
- background:rgba(0,0,0,.94);z-index:20;
+ background:rgba(0,0,0,.96);z-index:20;
  justify-content:center;align-items:center;padding:20px
 }
 .modal.show{display:flex}
 .modal-content{
- background:#181818;max-width:700px;width:100%;
+ background:#181818;max-width:850px;width:100%;
  max-height:90vh;overflow-y:auto;
- animation:open .3s
+ animation:open .3s;
+ border:1px solid #333
 }
 .modal-content img{
- width:100%;max-height:350px;object-fit:cover
+ width:100%;height:330px;object-fit:cover
 }
-.modal-body{padding:30px}
-.modal-body p{color:#aaa;line-height:1.9;margin-top:15px}
+.modal-body{padding:35px}
+.modal-body h2{font-size:55px;margin:15px 0}
+.modal-body p{
+ color:#bbb;line-height:2;margin:15px 0;
+ font-size:15px
+}
+.info-heading{
+ color:#ed2939;font-weight:900;
+ letter-spacing:2px;margin-top:30px
+}
 .close{
- position:absolute;top:25px;right:25px;
+ position:fixed;top:25px;right:25px;
  background:#ed2939;color:white;border:0;
- padding:13px 17px;cursor:pointer
+ padding:13px 17px;cursor:pointer;z-index:30;
+ font-size:17px
 }
 @keyframes open{
  from{opacity:0;transform:translateY(25px)}
  to{opacity:1;transform:translateY(0)}
 }
+
 @media(max-width:750px){
  nav{padding:22px 5%}
  nav a{margin-left:9px;font-size:9px}
@@ -116,6 +130,9 @@ footer{
  .grid{grid-template-columns:1fr}
  section{padding:75px 7%}
  footer{flex-direction:column;gap:15px}
+ .modal-body{padding:22px}
+ .modal-body h2{font-size:42px}
+ .modal-content img{height:220px}
 }
 </style>
 </head>
@@ -158,9 +175,8 @@ footer{
     Kameramann und Regisseur.
    </p>
   </div>
-  <img
-   src="https://img.youtube.com/vi/VripwdqvXB0/maxresdefault.jpg"
-   alt="Pashanim – offizielles Musikvideo Augenblick">
+  <img src="https://img.youtube.com/vi/VripwdqvXB0/maxresdefault.jpg"
+   alt="Pashanim">
  </div>
 </section>
 
@@ -171,42 +187,42 @@ footer{
  <div class="grid">
 
   <div class="card" onclick="showInfo(0)">
-   <img src="https://img.youtube.com/vi/VripwdqvXB0/maxresdefault.jpg" alt="Pashanim Musikvideo">
+   <img src="https://img.youtube.com/vi/VripwdqvXB0/maxresdefault.jpg" alt="Musik">
    <h3>SEINE MUSIK</h3>
    <p>Songs und Veröffentlichungen</p>
    <button>ENTDECKEN ↗</button>
   </div>
 
   <div class="card" onclick="showInfo(1)">
-   <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=800" alt="Konzert">
+   <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=800" alt="Karriere">
    <h3>SEINE KARRIERE</h3>
    <p>Sein Weg in die Rap-Szene</p>
    <button>ENTDECKEN ↗</button>
   </div>
 
   <div class="card" onclick="showInfo(2)">
-   <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=800" alt="Berlin bei Nacht">
+   <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=800" alt="Berlin">
    <h3>BERLIN</h3>
    <p>Die Stadt hinter dem Sound</p>
    <button>ENTDECKEN ↗</button>
   </div>
 
   <div class="card" onclick="showInfo(3)">
-   <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=800" alt="Konzertbühne">
+   <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=800" alt="Konzerte">
    <h3>KONZERTE</h3>
    <p>Live und auf der Bühne</p>
    <button>ENTDECKEN ↗</button>
   </div>
 
   <div class="card" onclick="showInfo(4)">
-   <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800" alt="Musik">
+   <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800" alt="Rap-Kultur">
    <h3>RAP-KULTUR</h3>
    <p>Einflüsse und Musikszene</p>
    <button>ENTDECKEN ↗</button>
   </div>
 
   <div class="card" onclick="showInfo(5)">
-   <img src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?w=800" alt="Musikfestival">
+   <img src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?w=800" alt="Alben">
    <h3>ALBEN</h3>
    <p>Seine musikalischen Projekte</p>
    <button>ENTDECKEN ↗</button>
@@ -226,76 +242,141 @@ footer{
  <div>INOFFIZIELLES FANPROJEKT · 2026</div>
 </footer>
 
+<!-- Informationsfenster -->
 <div class="modal" id="modal" onclick="outside(event)">
+ <button class="close" onclick="closeInfo()">✕</button>
+
  <div class="modal-content">
-  <button class="close" onclick="closeInfo()">✕</button>
   <img id="detailImage" src="" alt="">
+
   <div class="modal-body">
-   <div class="tag">MEHR ENTDECKEN</div>
+   <div class="tag">MEHR ENTDECKEN / PASHANIM</div>
    <h2 id="detailTitle"></h2>
-   <p id="detailText"></p>
-   <a id="detailLink" class="btn" href="#" target="_blank">
-    MEHR INFORMATIONEN ↗
-   </a>
+   <div id="detailText"></div>
   </div>
  </div>
 </div>
 
 <script>
+
 const data=[
- {
-  title:"Seine Musik",
-  text:"Entdecke Pashanims Musik und seine bekanntesten Veröffentlichungen. Zu seinen bekannten Songs gehören Airwaves, Sommergewitter, Hauseingang und Mittelmeer.",
-  link:"https://www.universal-music.de/pashanim"
- },
- {
-  title:"Seine Karriere",
-  text:"Pashanim wurde in Berlin-Kreuzberg bekannt. Mit eigenen Videos, seinem besonderen Sound und seiner Arbeit hinter der Kamera entwickelte er eine eigene künstlerische Identität.",
-  link:"https://laut.de/Pashanim"
- },
- {
-  title:"Berlin",
-  text:"Berlin-Kreuzberg ist eng mit seiner Musik verbunden. Die Stadt, ihre Straßen und ihre Atmosphäre sind wichtige Bestandteile seiner künstlerischen Welt.",
-  link:"https://www.google.com/search?q=Pashanim+Berlin"
- },
- {
-  title:"Konzerte",
-  text:"Hier kannst du nach Konzertvideos, Auftritten und aktuellen Terminen suchen.",
-  link:"https://www.youtube.com/@Pashanim"
- },
- {
-  title:"Rap-Kultur",
-  text:"Entdecke die Entwicklung des modernen Deutschrap und die Berliner Rap-Szene.",
-  link:"https://laut.de/Pashanim"
- },
- {
-  title:"Alben",
-  text:"Entdecke seine Veröffentlichungen, darunter 2000, Grünewürfelflow und Lounge Musik.",
-  link:"https://www.universal-music.de/pashanim"
- }
+
+{
+ title:"SEINE MUSIK",
+ image:0,
+ sections:[
+ ["SEIN SOUND","Pashanim verbindet melodischen Deutschrap mit atmosphärischen Beats und persönlichen Texten. Sein Stil ist geprägt von einer Mischung aus Rap, Melodie und urbaner Klangwelt."],
+ ["BEKANNTE SONGS","Zu seinen bekannten Songs gehören Airwaves, Sommergewitter, Hauseingang und Mittelmeer. Diese Veröffentlichungen haben dazu beigetragen, seinen eigenen Sound einem breiten Publikum bekannt zu machen."],
+ ["SEINE MUSIKALISCHE IDENTITÄT","Seine Musik zeichnet sich durch eine besondere Atmosphäre aus. Dabei stehen nicht nur Beats und Rap im Mittelpunkt, sondern auch Bilder, Gefühle und Geschichten aus dem Alltag."]
+ ]
+},
+
+{
+ title:"SEINE KARRIERE",
+ image:1,
+ sections:[
+ ["DIE ANFÄNGE","Pashanim stammt aus Berlin-Kreuzberg und wurde durch seine Musik und kreative Arbeit bekannt. Schon früh beschäftigte er sich mit visuellen Medien und Musik."],
+ ["DER DURCHBRUCH","Mit Veröffentlichungen wie Airwaves und weiteren Songs machte er auf sich aufmerksam. Sein individueller Stil und seine Verbindung zur Berliner Szene halfen ihm, sich in der deutschen Raplandschaft zu etablieren."],
+ ["MEHR ALS NUR RAP","Pashanim ist auch als Kameramann und Regisseur tätig. Seine visuelle Arbeit ist eng mit seiner musikalischen Identität verbunden."],
+ ["SEINE ENTWICKLUNG","Mit neuen Songs und Projekten entwickelt er seinen Sound kontinuierlich weiter und bleibt ein wichtiger Name innerhalb des modernen Deutschrap."]
+ ]
+},
+
+{
+ title:"BERLIN",
+ image:2,
+ sections:[
+ ["SEINE HEIMAT","Berlin-Kreuzberg ist eng mit Pashanims Herkunft und künstlerischer Identität verbunden. Die Stadt ist mehr als nur ein Hintergrund für seine Musik."],
+ ["KREUZBERG","Kreuzberg ist bekannt für seine kulturelle Vielfalt, seine Straßenkunst und sein urbanes Leben. Diese Umgebung passt zur Atmosphäre vieler seiner musikalischen Werke."],
+ ["BERLINER EINFLÜSSE","Das Großstadtleben, die Menschen und die verschiedenen kulturellen Einflüsse der Hauptstadt spiegeln sich in seiner künstlerischen Welt wider."],
+ ["STADT UND MUSIK","Berlin prägt nicht nur den Sound, sondern auch die Bilder und Stimmungen, die mit Pashanims Musik verbunden werden."]
+ ]
+},
+
+{
+ title:"KONZERTE",
+ image:3,
+ sections:[
+ ["LIVE AUF DER BÜHNE","Bei Live-Auftritten wird seine Musik in einer anderen Atmosphäre erlebt. Die Songs bekommen durch Publikum, Licht und Bühnenpräsenz eine neue Wirkung."],
+ ["DIE FANS","Seine Musik erreicht ein Publikum, das sich mit den melodischen Sounds und der urbanen Atmosphäre identifizieren kann."],
+ ["LIVE-ERLEBNIS","Konzerte verbinden Musik, Gemeinschaft und Emotionen. Dabei stehen die Songs und die Verbindung zwischen Künstler und Publikum im Mittelpunkt."],
+ ["AUFTRITTE","Aktuelle Konzerttermine und bestätigte Tourdaten sollten über offizielle Künstlerkanäle geprüft werden."]
+ ]
+},
+
+{
+ title:"RAP-KULTUR",
+ image:4,
+ sections:[
+ ["MODERNER DEUTSCHRAP","Deutschrap hat sich in den vergangenen Jahren stark verändert. Melodische Elemente, unterschiedliche Einflüsse und individuelle Sounds sind wichtiger geworden."],
+ ["BERLINER RAP-SZENE","Berlin besitzt eine vielfältige Rap-Kultur. Unterschiedliche Stadtteile und musikalische Hintergründe prägen die Szene."],
+ ["PASHANIMS STIL","Pashanim verbindet melodische Rap-Elemente mit einer eigenen visuellen und musikalischen Identität."],
+ ["KUNST UND KULTUR","Musikvideos, Mode, Sprache und Stadtleben gehören ebenfalls zur modernen Rap-Kultur und ergänzen die Musik."]
+ ]
+},
+
+{
+ title:"SEINE ALBEN",
+ image:5,
+ sections:[
+ ["MUSIKALISCHE PROJEKTE","Pashanim hat verschiedene musikalische Projekte und Veröffentlichungen herausgebracht, die seinen künstlerischen Weg dokumentieren."],
+ ["2000","Mit dem Projekt 2000 präsentierte Pashanim weitere Facetten seines Sounds und seiner musikalischen Entwicklung."],
+ ["VERÖFFENTLICHUNGEN","Neben größeren Projekten gehören auch Singles und einzelne Songs zu seinem musikalischen Katalog."],
+ ["SEINE ENTWICKLUNG","Seine Veröffentlichungen zeigen, wie sich sein Sound und seine künstlerische Ausdrucksweise im Laufe der Zeit verändern."]
+ ]
+}
+
 ];
 
 function showInfo(i){
+
  const d=data[i];
+
  document.getElementById("detailTitle").textContent=d.title;
- document.getElementById("detailText").textContent=d.text;
- document.getElementById("detailLink").href=d.link;
- document.getElementById("detailImage").src=
- document.querySelectorAll(".card img")[i].src;
+
+ const image=document.getElementById("detailImage");
+ image.src=document.querySelectorAll(".card img")[i].src;
+
+ const text=document.getElementById("detailText");
+ text.innerHTML="";
+
+ d.sections.forEach(section=>{
+
+  const heading=document.createElement("div");
+  heading.className="info-heading";
+  heading.textContent=section[0];
+
+  const paragraph=document.createElement("p");
+  paragraph.textContent=section[1];
+
+  text.appendChild(heading);
+  text.appendChild(paragraph);
+
+ });
+
  document.getElementById("modal").classList.add("show");
  document.body.style.overflow="hidden";
 }
+
 function closeInfo(){
  document.getElementById("modal").classList.remove("show");
  document.body.style.overflow="auto";
 }
+
 function outside(e){
- if(e.target.id==="modal")closeInfo();
+ if(e.target.id==="modal"){
+  closeInfo();
+ }
 }
+
 document.addEventListener("keydown",e=>{
- if(e.key==="Escape")closeInfo();
+ if(e.key==="Escape"){
+  closeInfo();
+ }
 });
+
 </script>
 
 </body>
 </html>
+
