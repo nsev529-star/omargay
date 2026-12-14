@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PASHANIM – Künstlerwelt</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#080808;color:white;font-family:Inter,sans-serif}
+nav{
+ position:absolute;top:0;width:100%;padding:28px 8%;
+ display:flex;justify-content:space-between;align-items:center;z-index:5
+}
+.logo{font:32px Anton;letter-spacing:3px}
+nav a{color:white;text-decoration:none;margin-left:22px;font-size:12px}
+nav a:hover{color:#e52c3b}
+
+.hero{
+ min-height:100vh;display:flex;align-items:center;padding:150px 10%;
+ background:
+ linear-gradient(90deg,#080808 0%,rgba(0,0,0,.7) 50%,rgba(0,0,0,.15)),
+ linear-gradient(0deg,#080808,transparent 60%),
+ url('https://img.youtube.com/vi/VripwdqvXB0/maxresdefault.jpg')
+ center 35%/cover;
+}
+.hero-content{max-width:700px}
+.red{color:#ed2939}
+.tag{color:#ed2939;letter-spacing:5px;font-size:12px}
+h1{font:clamp(85px,17vw,175px)/.9 Anton;margin:25px 0}
+.hero p{color:#bbb;line-height:1.9;max-width:450px}
+.btn{
+ display:inline-block;margin-top:30px;padding:17px 28px;
+ background:#ed2939;color:white;text-decoration:none;
+ font-size:12px;font-weight:900;letter-spacing:2px;
+ transition:.3s
+}
+.btn:hover{background:white;color:black}
+
+section{padding:100px 9%}
+h2{font:clamp(45px,8vw,85px) Anton;margin:20px 0 35px}
+.about{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:50px;align-items:center
+}
+.about p{color:#aaa;line-height:2}
+.about img{width:100%;height:430px;object-fit:cover}
+.dark{background:#111}
+.grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:22px
+}
+.card{
+ background:#1b1b1b;cursor:pointer;overflow:hidden;
+ transition:.35s;border:1px solid #252525
+}
+.card:hover{transform:translateY(-8px);border-color:#ed2939}
+.card img{
+ width:100%;aspect-ratio:1;object-fit:cover;
+ filter:grayscale(65%);transition:.4s
+}
+.card:hover img{filter:grayscale(0%)}
+.card h3{padding:20px 20px 8px}
+.card p{padding:0 20px 20px;color:#999;font-size:13px}
+.card button{
+ margin:0 20px 20px;padding:12px 16px;
+ background:#ed2939;color:white;border:0;
+ cursor:pointer;font-weight:bold
+}
+.quote{
+ text-align:center;
+ background:linear-gradient(130deg,#380b10,#080808);
+ padding:130px 8%
+}
+.quote p{color:#aaa;letter-spacing:4px}
+footer{
+ padding:35px 9%;border-top:1px solid #252525;
+ display:flex;justify-content:space-between;
+ color:#777;font-size:11px
+}
+
+/* Informationsfenster */
+.modal{
+ display:none;position:fixed;inset:0;
+ background:rgba(0,0,0,.94);z-index:20;
+ justify-content:center;align-items:center;padding:20px
+}
+.modal.show{display:flex}
+.modal-content{
+ background:#181818;max-width:700px;width:100%;
+ max-height:90vh;overflow-y:auto;
+ animation:open .3s
+}
+.modal-content img{
+ width:100%;max-height:350px;object-fit:cover
+}
+.modal-body{padding:30px}
+.modal-body p{color:#aaa;line-height:1.9;margin-top:15px}
+.close{
+ position:absolute;top:25px;right:25px;
+ background:#ed2939;color:white;border:0;
+ padding:13px 17px;cursor:pointer
+}
+@keyframes open{
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:750px){
+ nav{padding:22px 5%}
+ nav a{margin-left:9px;font-size:9px}
+ .hero{padding:140px 7%}
+ .about{grid-template-columns:1fr}
+ .grid{grid-template-columns:1fr}
+ section{padding:75px 7%}
+ footer{flex-direction:column;gap:15px}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+ <div class="logo">PASHANIM.</div>
+ <div>
+  <a href="#start">START</a>
+  <a href="#artist">ÜBER IHN</a>
+  <a href="#musik">MUSIK</a>
+ </div>
+</nav>
+
+<header class="hero" id="start">
+ <div class="hero-content">
+  <div class="tag">BERLIN · DEUTSCHRAP · KULTUR</div>
+  <h1>PASHA<span class="red">NIM.</span></h1>
+  <p>
+   Willkommen in der Welt von Pashanim.
+   Entdecke seine Musik, seine Geschichte
+   und die Atmosphäre hinter dem Berliner Rap.
+  </p>
+  <a href="#musik" class="btn">JETZT ENTDECKEN ↗</a>
+ </div>
+</header>
+
+<section id="artist">
+ <div class="about">
+  <div>
+   <div class="tag">01 / DER KÜNSTLER</div>
+   <h2>WER IST<br>PASHANIM?</h2>
+   <p>
+    Pashanim, mit bürgerlichem Namen Can David Bayram,
+    ist ein Rapper aus Berlin-Kreuzberg.
+    Er verbindet melodischen Rap mit Einflüssen
+    aus der Berliner Straßenkultur.
+    Neben seiner Musik arbeitet er auch als
+    Kameramann und Regisseur.
+   </p>
+  </div>
+  <img
+   src="https://img.youtube.com/vi/VripwdqvXB0/maxresdefault.jpg"
+   alt="Pashanim – offizielles Musikvideo Augenblick">
+ </div>
+</section>
+
+<section class="dark" id="musik">
+ <div class="tag">02 / ENTDECKE SEINE WELT</div>
+ <h2>MEHR ERFAHREN.</h2>
+
+ <div class="grid">
+
+  <div class="card" onclick="showInfo(0)">
+   <img src="https://img.youtube.com/vi/VripwdqvXB0/maxresdefault.jpg" alt="Pashanim Musikvideo">
+   <h3>SEINE MUSIK</h3>
+   <p>Songs und Veröffentlichungen</p>
+   <button>ENTDECKEN ↗</button>
+  </div>
+
+  <div class="card" onclick="showInfo(1)">
+   <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=800" alt="Konzert">
+   <h3>SEINE KARRIERE</h3>
+   <p>Sein Weg in die Rap-Szene</p>
+   <button>ENTDECKEN ↗</button>
+  </div>
+
+  <div class="card" onclick="showInfo(2)">
+   <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=800" alt="Berlin bei Nacht">
+   <h3>BERLIN</h3>
+   <p>Die Stadt hinter dem Sound</p>
+   <button>ENTDECKEN ↗</button>
+  </div>
+
+  <div class="card" onclick="showInfo(3)">
+   <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=800" alt="Konzertbühne">
+   <h3>KONZERTE</h3>
+   <p>Live und auf der Bühne</p>
+   <button>ENTDECKEN ↗</button>
+  </div>
+
+  <div class="card" onclick="showInfo(4)">
+   <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800" alt="Musik">
+   <h3>RAP-KULTUR</h3>
+   <p>Einflüsse und Musikszene</p>
+   <button>ENTDECKEN ↗</button>
+  </div>
+
+  <div class="card" onclick="showInfo(5)">
+   <img src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?w=800" alt="Musikfestival">
+   <h3>ALBEN</h3>
+   <p>Seine musikalischen Projekte</p>
+   <button>ENTDECKEN ↗</button>
+  </div>
+
+ </div>
+</section>
+
+<section class="quote">
+ <div class="tag">03 / DIE ATMOSPHÄRE</div>
+ <h2>BERLIN HAT<br>EINEN SOUND.</h2>
+ <p>MUSIK · KULTUR · IDENTITÄT</p>
+</section>
+
+<footer>
+ <div>PASHANIM FAN-WELT</div>
+ <div>INOFFIZIELLES FANPROJEKT · 2026</div>
+</footer>
+
+<div class="modal" id="modal" onclick="outside(event)">
+ <div class="modal-content">
+  <button class="close" onclick="closeInfo()">✕</button>
+  <img id="detailImage" src="" alt="">
+  <div class="modal-body">
+   <div class="tag">MEHR ENTDECKEN</div>
+   <h2 id="detailTitle"></h2>
+   <p id="detailText"></p>
+   <a id="detailLink" class="btn" href="#" target="_blank">
+    MEHR INFORMATIONEN ↗
+   </a>
+  </div>
+ </div>
+</div>
+
+<script>
+const data=[
+ {
+  title:"Seine Musik",
+  text:"Entdecke Pashanims Musik und seine bekanntesten Veröffentlichungen. Zu seinen bekannten Songs gehören Airwaves, Sommergewitter, Hauseingang und Mittelmeer.",
+  link:"https://www.universal-music.de/pashanim"
+ },
+ {
+  title:"Seine Karriere",
+  text:"Pashanim wurde in Berlin-Kreuzberg bekannt. Mit eigenen Videos, seinem besonderen Sound und seiner Arbeit hinter der Kamera entwickelte er eine eigene künstlerische Identität.",
+  link:"https://laut.de/Pashanim"
+ },
+ {
+  title:"Berlin",
+  text:"Berlin-Kreuzberg ist eng mit seiner Musik verbunden. Die Stadt, ihre Straßen und ihre Atmosphäre sind wichtige Bestandteile seiner künstlerischen Welt.",
+  link:"https://www.google.com/search?q=Pashanim+Berlin"
+ },
+ {
+  title:"Konzerte",
+  text:"Hier kannst du nach Konzertvideos, Auftritten und aktuellen Terminen suchen.",
+  link:"https://www.youtube.com/@Pashanim"
+ },
+ {
+  title:"Rap-Kultur",
+  text:"Entdecke die Entwicklung des modernen Deutschrap und die Berliner Rap-Szene.",
+  link:"https://laut.de/Pashanim"
+ },
+ {
+  title:"Alben",
+  text:"Entdecke seine Veröffentlichungen, darunter 2000, Grünewürfelflow und Lounge Musik.",
+  link:"https://www.universal-music.de/pashanim"
+ }
+];
+
+function showInfo(i){
+ const d=data[i];
+ document.getElementById("detailTitle").textContent=d.title;
+ document.getElementById("detailText").textContent=d.text;
+ document.getElementById("detailLink").href=d.link;
+ document.getElementById("detailImage").src=
+ document.querySelectorAll(".card img")[i].src;
+ document.getElementById("modal").classList.add("show");
+ document.body.style.overflow="hidden";
+}
+function closeInfo(){
+ document.getElementById("modal").classList.remove("show");
+ document.body.style.overflow="auto";
+}
+function outside(e){
+ if(e.target.id==="modal")closeInfo();
+}
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")closeInfo();
+});
+</script>
+
+</body>
+</html>
